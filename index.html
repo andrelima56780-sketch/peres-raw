@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peres Raw | Fotografia & Vídeo Profissional</title>
+    <meta name="description" content="Portfólio oficial de Guilherme (Peres Raw). Fotografia, retratos, eventos e vídeo profissional em Portugal.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Arial', 'Helvetica', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            bg: '#0B0D10',
+                            card: '#14171D',
+                            border: '#232732'
+                        },
+                        accent: {
+                            DEFAULT: '#D4AF37',
+                            hover: '#C5A028'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark-bg text-gray-100 font-sans antialiased">
+
+    <!-- Navbar Minimalista -->
+    <nav class="bg-dark-bg/85 backdrop-blur-md border-b border-dark-border sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="font-normal text-xl tracking-widest text-white">
+                    PERES<span class="text-accent">RAW</span>
+                </a>
+                
+                <div class="hidden md:flex space-x-8 text-sm font-light text-gray-400">
+                    <a href="#galeria" class="hover:text-white transition">Galeria</a>
+                    <a href="#servicos" class="hover:text-white transition">Serviços</a>
+                    <a href="#contacto" class="hover:text-white transition">Orçamentos</a>
+                </div>
+
+                <!-- Botão Instagram -->
+                <a href="https://www.instagram.com/peres_raw/" target="_blank" rel="noopener noreferrer"
+                   class="bg-white text-dark-bg hover:bg-gray-200 font-normal px-5 py-2.5 rounded-full text-sm transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Instagram</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Painel de Administração -->
+    <section id="adminPanel" class="hidden bg-dark-card border-b-2 border-accent py-8 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <span class="text-xs font-normal uppercase tracking-wider text-accent">Modo Administrador</span>
+                    <h2 class="text-2xl font-light text-white">Adicionar Nova Fotografia à Galeria</h2>
+                    <p id="adminOrderHint" class="text-xs text-gray-400 mt-1">Dica: podes arrastar qualquer fotografia por cima de outra na categoria ativa para mudar a ordem.</p>
+                </div>
+                <button onclick="logoutAdmin()" class="text-sm text-gray-400 hover:text-white bg-dark-bg px-4 py-2 rounded-lg border border-dark-border">
+                    Sair do Admin
+                </button>
+            </div>
+
+            <form id="addPhotoForm" onsubmit="handleAddPhoto(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-dark-bg p-6 rounded-2xl border border-dark-border">
+                <div>
+                    <label class="block text-xs font-normal text-gray-400 uppercase mb-2">1. Escolher Foto</label>
+                    <input type="file" id="photoFile" accept="image/*" required
+                           class="w-full text-sm text-gray-300 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-normal file:bg-accent file:text-dark-bg hover:file:bg-accent-hover cursor-pointer">
+                </div>
+                <div>
+                    <label class="block text-xs font-normal text-gray-400 uppercase mb-2">2. Título (Opcional)</label>
+                    <input type="text" id="photoTitle" placeholder="Ex: Retrato na Praia"
+                           class="w-full bg-dark-card border border-dark-border rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-accent">
+                </div>
+                <div>
+                    <label class="block text-xs font-normal text-gray-400 uppercase mb-2">3. Categoria</label>
+                    <select id="photoCategorySelect" onchange="checkCategorySelection()"
+                            class="w-full bg-dark-card border border-dark-border rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-accent">
+                    </select>
+                </div>
+
+                <div id="customCategoryDiv" class="hidden md:col-span-3">
+                    <label class="block text-xs font-normal text-gray-400 uppercase mb-2">Nome da Nova Categoria</label>
+                    <input type="text" id="customCategoryInput" placeholder="Ex: Retratos, Lifestyle, Casais..."
+                           class="w-full bg-dark-card border border-dark-border rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-accent">
+                </div>
+
+                <div class="md:col-span-3 flex justify-between items-center mt-2">
+                    <span id="uploadStatus" class="text-xs text-accent"></span>
+                    <button type="submit" id="submitBtn" class="bg-accent hover:bg-accent-hover text-dark-bg font-normal px-6 py-2.5 rounded-full text-sm transition shadow-lg">
+                        + Publicar na Galeria
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <header class="relative py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 text-center lg:text-left">
+                <span class="inline-block bg-accent/10 text-accent font-normal text-xs px-3.5 py-1.5 rounded-full uppercase tracking-widest mb-6 border border-accent/20">
+                    Fotógrafo & Videógrafo • Portugal
+                </span>
+                <h1 class="text-4xl sm:text-6xl font-light tracking-tight text-white mb-6 leading-tight">
+                    Olá, sou o <span class="text-accent font-normal">Guilherme</span>. Transformo momentos reais em memórias.
+                </h1>
+                <p class="text-gray-400 font-light text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                    Disponível para qualquer tipo de desafio visual — desde retratos marcantes e momentos espontâneos até à cobertura de eventos e produção de vídeo profissional.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                    <a href="#galeria" class="bg-accent hover:bg-accent-hover text-dark-bg font-normal px-8 py-3.5 rounded-full transition shadow-lg">
+                        Ver Galeria
+                    </a>
+                    <a href="https://www.instagram.com/peres_raw/" target="_blank" rel="noopener noreferrer"
+                       class="border border-dark-border hover:border-gray-500 text-gray-300 hover:text-white font-normal px-8 py-3.5 rounded-full transition">
+                        Instagram
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-sm rounded-3xl overflow-hidden border border-dark-border shadow-2xl aspect-[4/5] bg-dark-card">
+                    <img src="G.jpg" alt="Guilherme - Peres Raw" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/80 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 flex justify-between items-center">
+                        <span class="text-xs font-normal uppercase tracking-wider text-white">Guilherme | Peres Raw</span>
+                        <span class="bg-accent text-dark-bg text-xs font-normal px-2.5 py-1 rounded-full">Criador</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Secção Galeria -->
+    <section id="galeria" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-dark-border">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+            <div>
+                <h2 class="text-3xl font-light text-white">Galeria</h2>
+                <p class="text-gray-400 font-light text-sm mt-1">Seleção editorial respeitando a proporção original de cada fotografia.</p>
+            </div>
+            <span id="photoCounter" class="text-xs text-gray-500 uppercase tracking-wider">0 Fotografias</span>
+        </div>
+
+        <!-- Botões de Filtro de Categorias -->
+        <div id="categoryFilters" class="flex flex-wrap gap-2 mb-8"></div>
+
+        <!-- Contentor Editorial da Galeria -->
+        <div id="galleryContainer"></div>
+    </section>
+
+    <!-- Secção de Serviços -->
+    <section id="servicos" class="py-20 border-t border-dark-border bg-dark-card/40">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-xs font-normal uppercase tracking-widest text-accent mb-3 block">Especialidades</span>
+                <h2 class="text-3xl font-light text-white">Áreas de Atuação</h2>
+                <p class="text-gray-400 font-light mt-2">Versatilidade total para capturar qualquer história ou evento com rigor visual.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-dark-card p-8 rounded-2xl border border-dark-border hover:border-accent/40 transition duration-300">
+                    <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent font-normal mb-6">01</div>
+                    <h3 class="text-xl font-normal text-white mb-3">Retratos & Sessões</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Sessões fotográficas individuais ou de casal focadas em capturar a essência e expressão natural com total autenticidade.</p>
+                </div>
+                <div class="bg-dark-card p-8 rounded-2xl border border-dark-border hover:border-accent/40 transition duration-300">
+                    <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent font-normal mb-6">02</div>
+                    <h3 class="text-xl font-normal text-white mb-3">Eventos & Momentos</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">De festas a pedidos de namoro e ocasiões únicas, registamos a emoção genuína de cada instante com discrição e arte.</p>
+                </div>
+                <div class="bg-dark-card p-8 rounded-2xl border border-dark-border hover:border-accent/40 transition duration-300">
+                    <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent font-normal mb-6">03</div>
+                    <h3 class="text-xl font-normal text-white mb-3">Criação de Vídeo & Reels</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Produção e edição de conteúdos dinâmicos desenvolvidos à medida para destacar marcas, criadores e projetos nas redes sociais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto / CTA Final -->
+    <section id="contacto" class="py-20 max-w-4xl mx-auto px-4 text-center">
+        <div class="bg-gradient-to-b from-dark-card to-dark-card/60 p-10 rounded-3xl border border-dark-border shadow-2xl">
+            <h2 class="text-3xl font-light text-white mb-4">Tens um projeto ou evento em mente?</h2>
+            <p class="text-gray-400 font-light mb-8 max-w-lg mx-auto">Entra em contacto para conversarmos sobre ideias e orçamentos para foto ou vídeo.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://www.instagram.com/peres_raw/" target="_blank" rel="noopener noreferrer"
+                   class="bg-accent hover:bg-accent-hover text-dark-bg font-normal px-8 py-4 rounded-full transition shadow-lg">
+                    Instagram
+                </a>
+                <a href="https://wa.me/933182101?text=Ol%C3%A1%20Guilherme!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer"
+                   class="border border-dark-border hover:border-gray-500 text-white font-normal px-8 py-4 rounded-full transition">
+                    Falar no WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-bg border-t border-dark-border pt-8 pb-4 text-center text-sm text-gray-500 relative">
+        <p>© 2026 <a href="https://www.instagram.com/peres_raw/" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition">Peres Raw</a> • Fotografia & Vídeo.</p>
+        <div class="mt-6">
+            <button onclick="openPasswordModal()" class="text-[11px] text-gray-800 hover:text-gray-500 transition select-none">
+                admin
+            </button>
+        </div>
+    </footer>
+
+    <!-- Modal de Palavra-Passe -->
+    <div id="passwordModal" onclick="closePasswordModal()" class="fixed inset-0 bg-black/85 z-50 hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-dark-card border border-dark-border rounded-2xl p-6 max-w-sm w-full shadow-2xl" onclick="event.stopPropagation()">
+            <h3 class="text-lg font-light text-white mb-1">Acesso Restrito</h3>
+            <p class="text-xs text-gray-400 mb-4">Introduz a palavra-passe para gerir a galeria.</p>
+            <form onsubmit="checkPassword(event)">
+                <input type="password" id="adminPassInput" placeholder="Palavra-passe" required
+                       class="w-full bg-dark-bg border border-dark-border rounded-xl px-4 py-2.5 text-sm text-white mb-3 focus:outline-none focus:border-accent">
+                <p id="passError" class="text-red-400 text-xs mb-3 hidden">Palavra-passe incorreta.</p>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closePasswordModal()" class="px-4 py-2 text-xs text-gray-400 hover:text-white">Cancelar</button>
+                    <button type="submit" class="bg-accent hover:bg-accent-hover text-dark-bg font-normal px-5 py-2 rounded-xl text-xs transition">Entrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Lightbox -->
+    <div id="imageModal" onclick="closeModal()" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="self-end mb-3 text-gray-400 hover:text-white text-sm font-normal bg-dark-card px-4 py-1.5 rounded-full border border-dark-border">
+                Fechar ✕
+            </button>
+            <img id="modalImg" src="" alt="Ampliação" class="max-h-[82vh] w-auto rounded-2xl border border-dark-border shadow-2xl">
+            <p id="modalCaption" class="text-white font-normal mt-3 text-base"></p>
+        </div>
+    </div>
+
+    <script>
+        const SUPABASE_URL = "https://lxpmhilcuaoomflgbjfl.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_io1xYe1p2YYdHRpRk110AA_o3Fdg2nL";
+        
+        const { createClient } = supabase;
+        const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        const ADMIN_PASSWORD = "peres_raw.photography26";
+        let isAdminLoggedIn = false;
+        let currentFilter = null;
+        let photosCache = [];
+        let draggedPhotoId = null;
+
+        function sortPhotosByOrder(photos) {
+            return [...photos].sort((a, b) => {
+                const orderA = a.ordem ?? Number.MAX_SAFE_INTEGER;
+                const orderB = b.ordem ?? Number.MAX_SAFE_INTEGER;
+                if (orderA !== orderB) return orderA - orderB;
+                return (b.id || 0) - (a.id || 0);
+            });
+        }
+
+        async function fetchPhotos() {
+            const { data, error } = await db.from('galeria').select('*');
+            if (error) {
+                console.error('Erro ao carregar fotos:', error);
+                return [];
+            }
+            return sortPhotosByOrder(data || []);
+        }
+
+        async function getAllCategories() {
+            const photos = photosCache.length > 0 ? photosCache : await fetchPhotos();
+            const categoriesSet = new Set();
+            photos.forEach(p => { if (p.categoria) categoriesSet.add(p.categoria); });
+            if (categoriesSet.size === 0) {
+                categoriesSet.add('Retratos');
+                categoriesSet.add('Eventos');
+            }
+            return Array.from(categoriesSet);
+        }
+
+        function compressImageForWeb(file, maxDimension = 2200, quality = 0.84) {
+            return new Promise((resolve) => {
+                if (!file.type.startsWith('image/') || file.type === 'image/gif' || file.type === 'image/svg+xml') {
+                    resolve(file);
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let width = img.naturalWidth;
+                        let height = img.naturalHeight;
+
+                        if (width > maxDimension || height > maxDimension) {
+                            if (width >= height) {
+                                height = Math.round((height * maxDimension) / width);
+                                width = maxDimension;
+                            } else {
+                                width = Math.round((width * maxDimension) / height);
+                                height = maxDimension;
+                            }
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const outputType = file.type === 'image/png' ? 'image/webp' : 'image/jpeg';
+                        const extension = outputType === 'image/webp' ? 'webp' : 'jpg';
+                        const baseName = file.name.replace(/\.[^/.]+$/, '');
+
+                        canvas.toBlob((blob) => {
+                            if (!blob || blob.size >= file.size) {
+                                resolve(file);
+                                return;
+                            }
+                            const optimizedFile = new File([blob], `${baseName}.${extension}`, {
+                                type: outputType,
+                                lastModified: Date.now()
+                            });
+                            resolve(optimizedFile);
+                        }, outputType, quality);
+                    };
+                    img.onerror = () => resolve(file);
+                    img.src = event.target.result;
+                };
+                reader.onerror = () => resolve(file);
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function createPhotoCard(photo) {
+            const card = document.createElement('article');
+            card.dataset.photoId = photo.id;
+            card.className = 'group relative bg-dark-card rounded-2xl overflow-hidden border border-dark-border hover:border-accent/40 cursor-pointer shadow-lg transition duration-200';
+
+            const imageUrl = photo.url || photo.URL || '';
+            const imageTitle = photo.titulo || photo.título || '';
+
+            const adminControls = isAdminLoggedIn
+                ? `
+                    <span class="absolute top-3 left-3 z-20 bg-dark-bg/90 text-accent border border-accent/40 text-[11px] font-normal px-2.5 py-1 rounded-full cursor-grab active:cursor-grabbing select-none">
+                        ⋮⋮ Arrastar
+                    </span>
+                    <button onclick="event.stopPropagation(); deletePhoto(${photo.id})" class="absolute top-3 right-3 z-20 bg-red-600 hover:bg-red-700 text-white text-xs font-normal px-2.5 py-1 rounded-full shadow-lg">
+                        Apagar
+                    </button>
+                `
+                : '';
+
+            const titleHtml = imageTitle ? `<h3 class="text-sm font-normal text-white mt-0.5">${imageTitle}</h3>` : '';
+
+            card.innerHTML = `
+                ${adminControls}
+                <img src="${imageUrl}" alt="${imageTitle || 'Fotografia'}" loading="lazy" class="w-full h-auto block">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/90 via-dark-bg/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4 pointer-events-none">
+                    <div>
+                        <span class="text-[11px] font-normal text-accent uppercase tracking-wider">${photo.categoria}</span>
+                        ${titleHtml}
+                    </div>
+                </div>
+            `;
+
+            card.onclick = () => {
+                if (draggedPhotoId !== null) return;
+                openModal(imageUrl, imageTitle || photo.categoria);
+            };
+
+            if (isAdminLoggedIn) {
+                card.draggable = true;
+
+                card.addEventListener('dragstart', (e) => {
+                    draggedPhotoId = photo.id;
+                    card.classList.add('opacity-50', 'scale-[0.99]');
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', String(photo.id));
+                });
+
+                card.addEventListener('dragend', () => {
+                    card.classList.remove('opacity-50', 'scale-[0.99]');
+                    document.querySelectorAll('[data-photo-id]').forEach(el => {
+                        el.classList.remove('ring-2', 'ring-accent');
+                    });
+                    draggedPhotoId = null;
+                });
+
+                card.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    if (draggedPhotoId !== null && Number(draggedPhotoId) !== Number(photo.id)) {
+                        card.classList.add('ring-2', 'ring-accent');
+                    }
+                });
+
+                card.addEventListener('dragleave', () => {
+                    card.classList.remove('ring-2', 'ring-accent');
+                });
+
+                card.addEventListener('drop', async (e) => {
+                    e.preventDefault();
+                    card.classList.remove('ring-2', 'ring-accent');
+                    const sourceId = Number(draggedPhotoId || e.dataTransfer.getData('text/plain'));
+                    const targetId = Number(photo.id);
+                    draggedPhotoId = null;
+
+                    if (!sourceId || sourceId === targetId) return;
+                    await reorderCategoryPhotos(sourceId, targetId);
+                });
+            }
+
+            return card;
+        }
+
+        async function reorderCategoryPhotos(sourceId, targetId) {
+            const categoryPhotos = sortPhotosByOrder(
+                photosCache.filter(p => p.categoria === currentFilter)
+            );
+
+            const fromIndex = categoryPhotos.findIndex(p => Number(p.id) === Number(sourceId));
+            const toIndex = categoryPhotos.findIndex(p => Number(p.id) === Number(targetId));
+
+            if (fromIndex === -1 || toIndex === -1) return;
+
+            const [movedItem] = categoryPhotos.splice(fromIndex, 1);
+            categoryPhotos.splice(toIndex, 0, movedItem);
+
+            categoryPhotos.forEach((item, index) => {
+                item.ordem = index + 1;
+            });
+
+            photosCache = sortPhotosByOrder(photosCache);
+            await renderGallery(false);
+
+            const hintEl = document.getElementById('adminOrderHint');
+            if (hintEl) hintEl.textContent = "A guardar nova ordem na nuvem...";
+
+            for (let i = 0; i < categoryPhotos.length; i++) {
+                const item = categoryPhotos[i];
+                const { error } = await db
+                    .from('galeria')
+                    .update({ ordem: i + 1 })
+                    .eq('id', item.id);
+
+                if (error) {
+                    alert("Erro ao guardar a nova ordem: " + error.message);
+                    if (hintEl) hintEl.textContent = "Erro ao guardar a ordem. Verifica a coluna 'ordem' e política UPDATE no Supabase.";
+                    return;
+                }
+            }
+
+            if (hintEl) {
+                hintEl.textContent = "Nova ordem guardada com sucesso!";
+                setTimeout(() => {
+                    hintEl.textContent = "Dica: podes arrastar qualquer fotografia por cima de outra na categoria ativa para mudar a ordem.";
+                }, 2500);
+            }
+        }
+
+        function distributeBalancedColumns(photos, numCols) {
+            const cols = Array.from({ length: numCols }, () => []);
+            photos.forEach((photo, idx) => {
+                cols[idx % numCols].push(photo);
+            });
+            return cols;
+        }
+
+        async function renderGallery(shouldFetch = true) {
+            const container = document.getElementById('galleryContainer');
+            const counter = document.getElementById('photoCounter');
+            const filtersDiv = document.getElementById('categoryFilters');
+            const categorySelect = document.getElementById('photoCategorySelect');
+
+            if (shouldFetch) {
+                photosCache = await fetchPhotos();
+            }
+
+            const categories = await getAllCategories();
+
+            if (!currentFilter || !categories.includes(currentFilter)) {
+                currentFilter = categories[0];
+            }
+
+            counter.textContent = `${photosCache.length} Fotografias`;
+
+            filtersDiv.innerHTML = '';
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.textContent = cat;
+                const isActive = currentFilter === cat;
+                btn.className = `px-4 py-2 rounded-full text-xs font-normal transition ${isActive ? 'bg-accent text-dark-bg shadow-lg' : 'bg-dark-card text-gray-400 hover:text-white border border-dark-border'}`;
+                btn.onclick = () => {
+                    currentFilter = cat;
+                    renderGallery(false);
+                };
+                filtersDiv.appendChild(btn);
+            });
+
+            const currentSelectedVal = categorySelect.value;
+            categorySelect.innerHTML = '';
+            categories.forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat;
+                opt.textContent = cat;
+                categorySelect.appendChild(opt);
+            });
+            const otherOpt = document.createElement('option');
+            otherOpt.value = 'Outra';
+            otherOpt.textContent = 'Outra (Criar nova)...';
+            categorySelect.appendChild(otherOpt);
+
+            if (categorySelect.querySelector(`option[value="${currentSelectedVal}"]`)) {
+                categorySelect.value = currentSelectedVal;
+            }
+
+            const filteredPhotos = sortPhotosByOrder(
+                photosCache.filter(p => p.categoria === currentFilter)
+            );
+            container.innerHTML = '';
+
+            if (filteredPhotos.length === 0) {
+                container.innerHTML = `
+                    <div class="py-16 text-center text-gray-500 text-sm font-light bg-dark-card/40 rounded-2xl border border-dark-border">
+                        Ainda não existem fotografias nesta categoria.<br>
+                        <span class="text-xs text-accent">Entra no modo admin (no fundo da página) para adicionar a primeira foto!</span>
+                    </div>
+                `;
+                return;
+            }
+
+            const numCols = window.innerWidth >= 1024 ? 3 : (window.innerWidth >= 640 ? 2 : 1);
+            const cols = distributeBalancedColumns(filteredPhotos, numCols);
+
+            const gridWrapper = document.createElement('div');
+            gridWrapper.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start';
+
+            cols.forEach(colPhotos => {
+                const colEl = document.createElement('div');
+                colEl.className = 'flex flex-col gap-6';
+                colPhotos.forEach(photo => {
+                    colEl.appendChild(createPhotoCard(photo));
+                });
+                gridWrapper.appendChild(colEl);
+            });
+
+            container.appendChild(gridWrapper);
+        }
+
+        window.addEventListener('resize', () => {
+            clearTimeout(window._galleryResizeTimer);
+            window._galleryResizeTimer = setTimeout(() => {
+                if (photosCache.length > 0) renderGallery(false);
+            }, 150);
+        });
+
+        function checkCategorySelection() {
+            const select = document.getElementById('photoCategorySelect');
+            const customDiv = document.getElementById('customCategoryDiv');
+            const customInput = document.getElementById('customCategoryInput');
+
+            if (select.value === 'Outra') {
+                customDiv.classList.remove('hidden');
+                customInput.required = true;
+            } else {
+                customDiv.classList.add('hidden');
+                customInput.required = false;
+                customInput.value = '';
+            }
+        }
+
+        function openPasswordModal() {
+            if (isAdminLoggedIn) {
+                document.getElementById('adminPanel').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+            document.getElementById('passwordModal').classList.remove('hidden');
+            document.getElementById('passwordModal').classList.add('flex');
+            document.getElementById('adminPassInput').focus();
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').classList.add('hidden');
+            document.getElementById('passwordModal').classList.remove('flex');
+            document.getElementById('passError').classList.add('hidden');
+            document.getElementById('adminPassInput').value = '';
+        }
+
+        function checkPassword(e) {
+            e.preventDefault();
+            const input = document.getElementById('adminPassInput').value;
+            if (input === ADMIN_PASSWORD) {
+                isAdminLoggedIn = true;
+                closePasswordModal();
+                document.getElementById('adminPanel').classList.remove('hidden');
+                renderGallery(false);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                document.getElementById('passError').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('adminPanel').classList.add('hidden');
+            renderGallery(false);
+        }
+
+        async function handleAddPhoto(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('photoFile');
+            const titleInput = document.getElementById('photoTitle').value.trim();
+            const categorySelect = document.getElementById('photoCategorySelect').value;
+            const customCategoryInput = document.getElementById('customCategoryInput').value.trim();
+            const statusEl = document.getElementById('uploadStatus');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            let finalCategory = categorySelect;
+            if (categorySelect === 'Outra' && customCategoryInput) {
+                finalCategory = customCategoryInput.charAt(0).toUpperCase() + customCategoryInput.slice(1);
+            }
+
+            const originalFile = fileInput.files[0];
+            if (!originalFile) return;
+
+            submitBtn.disabled = true;
+            statusEl.textContent = "A otimizar imagem para envio rápido...";
+
+            const fileToUpload = await compressImageForWeb(originalFile);
+
+            statusEl.textContent = "A enviar para a nuvem...";
+
+            const fileName = `${Date.now()}-${fileToUpload.name.replace(/[^a-zA-Z0-9.]/g, '_')}`;
+            const { error: uploadError } = await db.storage.from('fotos').upload(fileName, fileToUpload, {
+                contentType: fileToUpload.type
+            });
+
+            if (uploadError) {
+                alert("Erro ao carregar imagem: " + uploadError.message);
+                submitBtn.disabled = false;
+                statusEl.textContent = "";
+                return;
+            }
+
+            const { data: publicURLData } = db.storage.from('fotos').getPublicUrl(fileName);
+            const publicUrl = publicURLData.publicUrl;
+
+            const sameCategoryPhotos = photosCache.filter(p => p.categoria === finalCategory);
+            for (let i = 0; i < sameCategoryPhotos.length; i++) {
+                await db
+                    .from('galeria')
+                    .update({ ordem: i + 2 })
+                    .eq('id', sameCategoryPhotos[i].id);
+            }
+
+            const { error: insertError } = await db.from('galeria').insert([
+                {
+                    titulo: titleInput || 'Sem Título',
+                    categoria: finalCategory,
+                    url: publicUrl,
+                    ordem: 1
+                }
+            ]);
+
+            if (insertError) {
+                alert("Erro ao guardar na base de dados: " + insertError.message);
+                submitBtn.disabled = false;
+                statusEl.textContent = "";
+                return;
+            }
+
+            document.getElementById('addPhotoForm').reset();
+            document.getElementById('customCategoryDiv').classList.add('hidden');
+            statusEl.textContent = "Publicado com sucesso!";
+            submitBtn.disabled = false;
+
+            currentFilter = finalCategory;
+            await renderGallery(true);
+            document.getElementById('galeria').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => { statusEl.textContent = ""; }, 3000);
+        }
+
+        async function deletePhoto(id) {
+            if (!confirm("Tens a certeza que queres apagar esta fotografia?")) return;
+
+            const photo = photosCache.find(p => p.id === id);
+            const imageUrl = photo ? (photo.url || photo.URL || '') : '';
+
+            if (imageUrl && imageUrl.includes('/storage/v1/object/public/fotos/')) {
+                const filePath = decodeURIComponent(imageUrl.split('/storage/v1/object/public/fotos/')[1].split('?')[0]);
+                const { error: storageError } = await db.storage.from('fotos').remove([filePath]);
+                if (storageError) {
+                    console.warn("Aviso ao remover ficheiro do Storage:", storageError.message);
+                }
+            }
+
+            const { error } = await db.from('galeria').delete().eq('id', id);
+            if (error) {
+                alert("Erro ao apagar: " + error.message);
+                return;
+            }
+
+            await renderGallery(true);
+        }
+
+        function openModal(src, caption) {
+            const modal = document.getElementById('imageModal');
+            document.getElementById('modalImg').src = src;
+            document.getElementById('modalCaption').textContent = caption;
+            modal.classList.add('flex');
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+                closePasswordModal();
+            }
+        });
+
+        renderGallery(true);
+    </script>
+
+</body>
+</html>
